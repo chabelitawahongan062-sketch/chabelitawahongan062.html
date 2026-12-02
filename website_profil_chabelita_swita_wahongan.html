@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chabelita Swita Wahongan — Profil Pribadi</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#FAF5EE',
+                            200: '#F3E7D8',
+                            300: '#E8D3BA',
+                        },
+                        rosewarm: {
+                            400: '#D98A82',
+                            500: '#C46D65',
+                            600: '#A8534B',
+                        },
+                        cocoa: {
+                            700: '#5C4338',
+                            800: '#422E26',
+                            900: '#2B1D17',
+                        },
+                        gold: {
+                            400: '#DFAA5B',
+                            500: '#C88D3B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi halus dan efek kaca */
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .arch-frame {
+            border-radius: 220px 220px 28px 28px;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes pulseBar {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .eq-bar {
+            transform-origin: bottom;
+            animation: pulseBar 0.9s ease-in-out infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-cream-50 text-cocoa-800 font-sans antialiased selection:bg-rosewarm-400/30 selection:text-cocoa-900 overflow-x-hidden">
+
+    <!-- Dekorasi Latar Belakang Lembut -->
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-400/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-32 w-80 h-80 bg-rosewarm-400/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cream-300/30 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigasi Atas (Navbar) -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-cream-200/80 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Logo / Inisial -->
+            <a href="#beranda" class="flex items-center gap-2.5 group">
+                <span class="w-10 h-10 rounded-full bg-gradient-to-br from-rosewarm-500 to-gold-500 text-white font-serif font-bold text-lg flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    C
+                </span>
+                <span class="font-serif text-xl font-semibold text-cocoa-900 tracking-tight">
+                    Chabelita<span class="text-rosewarm-500">.</span>
+                </span>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-cocoa-700">
+                <a href="#beranda" class="hover:text-rosewarm-500 transition-colors py-1">Beranda</a>
+                <a href="#tentang" class="hover:text-rosewarm-500 transition-colors py-1">Tentang Saya</a>
+                <a href="#hobi" class="hover:text-rosewarm-500 transition-colors py-1">Hobi & Musik</a>
+                <a href="#sapaan" class="px-5 py-2.5 rounded-full bg-cocoa-800 text-cream-50 hover:bg-rosewarm-500 transition-all shadow-sm hover:shadow-md">
+                    Kirim Sapaan
+                </a>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-cocoa-800 hover:bg-cream-200/60 transition-colors">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream-50 border-b border-cream-200 px-6 py-5 space-y-3 shadow-lg">
+            <a href="#beranda" class="mobile-link block py-2 text-cocoa-800 font-medium hover:text-rosewarm-500">Beranda</a>
+            <a href="#tentang" class="mobile-link block py-2 text-cocoa-800 font-medium hover:text-rosewarm-500">Tentang Saya</a>
+            <a href="#hobi" class="mobile-link block py-2 text-cocoa-800 font-medium hover:text-rosewarm-500">Hobi & Musik</a>
+            <a href="#sapaan" class="mobile-link block py-2.5 text-center rounded-full bg-rosewarm-500 text-white font-medium mt-2">Kirim Sapaan</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (HALAMAN DEPAN) -->
+    <section id="beranda" class="pt-32 pb-20 md:pt-36 md:pb-28 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            
+            <!-- Kolom Teks Sapaan -->
+            <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1 space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-200/80 border border-cream-300 text-cocoa-700 text-xs sm:text-sm font-medium">
+                    <span class="w-2 h-2 rounded-full bg-rosewarm-500 animate-pulse"></span>
+                    Selamat Datang di Ruang Pribadiku
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa-900 leading-[1.15]">
+                    Halo, Saya <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-rosewarm-600 via-rosewarm-500 to-gold-500">
+                        Chabelita Swita Wahongan
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-cocoa-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Gadis kelahiran Noongan yang menemukan kebahagiaan dalam setiap ketukan <span class="font-semibold text-cocoa-900">rebana</span>, petikan senar <span class="font-semibold text-cocoa-900">gitar</span>, dan alunan nada saat <span class="font-semibold text-cocoa-900">bernyanyi</span>.
+                </p>
+
+                <!-- Tombol CTA -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#tentang" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-rosewarm-500 hover:bg-rosewarm-600 text-white font-medium shadow-lg shadow-rosewarm-500/25 transition-all hover:-translate-y-0.5 text-center">
+                        Kenali Lebih Dekat
+                    </a>
+                    <a href="#hobi" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-cream-100 text-cocoa-800 border border-cream-300 font-medium transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-music text-rosewarm-500"></i>
+                        Lihat Hobi & Musik
+                    </a>
+                </div>
+
+                <!-- Highlight Singkat -->
+                <div class="pt-6 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-cream-200">
+                    <div>
+                        <p class="text-xs text-cocoa-700/70 uppercase tracking-wider">Asal</p>
+                        <p class="font-serif font-semibold text-cocoa-900 text-base sm:text-lg">Noongan</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-cocoa-700/70 uppercase tracking-wider">Kelahiran</p>
+                        <p class="font-serif font-semibold text-cocoa-900 text-base sm:text-lg">Nov 2007</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-cocoa-700/70 uppercase tracking-wider">Minat Utama</p>
+                        <p class="font-serif font-semibold text-cocoa-900 text-base sm:text-lg">Seni Musik</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Foto Utama di Halaman Depan -->
+            <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+                <div class="relative w-72 sm:w-80 md:w-96 group">
+                    <!-- Bingkai Garis Emas Dekoratif di Belakang -->
+                    <div class="absolute -inset-3 arch-frame border-2 border-gold-400/50 translate-x-3 translate-y-3 transition-transform duration-500 group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    
+                    <!-- Bingkai Foto Utama -->
+                    <div class="relative arch-frame overflow-hidden bg-cream-200 shadow-2xl shadow-cocoa-900/15 aspect-[3/4] border-4 border-white">
+                        <img 
+                            src="foto-chabelita.jpg.jpg" 
+                            alt="Foto Profil Chabelita Swita Wahongan" 
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x800/F3E7D8/5C4338?text=Chabelita+Swita+Wahongan';"
+                        >
+                        <!-- Gradient halus di bagian bawah foto -->
+                        <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cocoa-900/50 to-transparent pointer-events-none"></div>
+                        <div class="absolute bottom-4 left-5 right-5 text-white">
+                            <p class="font-serif italic text-sm opacity-95">Golden Hour Vibes ✨</p>
+                        </div>
+                    </div>
+
+                    <!-- Badge Melayang -->
+                    <div class="animate-float absolute -bottom-4 -left-4 sm:-left-6 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-cream-200 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosewarm-500/15 text-rosewarm-500 flex items-center justify-center">
+                            <i class="fa-solid fa-guitar text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-cocoa-700/75 font-medium">Pecinta Musik</p>
+                            <p class="text-xs sm:text-sm font-bold text-cocoa-900">Rebana • Gitar • Vokal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BAGIAN TENTANG SAYA (BIODATA) -->
+    <section id="tentang" class="py-20 px-5 sm:px-8 bg-cream-100/70 border-y border-cream-200/70">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-rosewarm-500 font-semibold text-xs uppercase tracking-[0.2em]">Biodata Diri</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-900 mt-2">Tentang Saya</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-rosewarm-500 to-gold-400 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
+                <!-- Kartu Narasi Perkenalan -->
+                <div class="md:col-span-7 bg-white rounded-3xl p-7 sm:p-9 shadow-sm border border-cream-200 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-cream-100 text-rosewarm-500 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-cocoa-900">
+                            Harmoni dalam Kesederhanaan
+                        </h3>
+                        <p class="text-cocoa-700 leading-relaxed text-sm sm:text-base">
+                            Halo! Nama lengkap saya <strong class="text-cocoa-900">Chabelita Swita Wahongan</strong>. Saya lahir dan tumbuh dengan kehangatan suasana tanah kelahiran saya di <strong class="text-cocoa-900">Noongan</strong> pada tanggal <strong class="text-cocoa-900">29 November 2007</strong>.
+                        </p>
+                        <p class="text-cocoa-700 leading-relaxed text-sm sm:text-base">
+                            Bagi saya, musik adalah bahasa universal yang mampu menyampaikan perasaan tanpa perlu banyak kata. Mulai dari semangat kebersamaan saat menabuh rebana, ketenangan saat memetik senar gitar, hingga kebebasan berekspresi lewat bernyanyi—semuanya menjadi bagian berharga dalam hari-hari saya.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-cream-200 flex items-center justify-between text-xs sm:text-sm text-cocoa-700/80">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-rosewarm-500"></i>
+                            Noongan, Minahasa, Sulawesi Utara
+                        </span>
+                        <span class="font-serif italic text-rosewarm-600">Est. 2007</span>
+                    </div>
+                </div>
+
+                <!-- Kartu Detail Biodata Rapi -->
+                <div class="md:col-span-5 bg-gradient-to-br from-cocoa-800 to-cocoa-900 text-cream-50 rounded-3xl p-7 sm:p-9 shadow-xl flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-gold-400 mb-6 flex items-center gap-2.5">
+                            <i class="fa-regular fa-id-card"></i>
+                            Informasi Pribadi
+                        </h3>
+
+                        <ul class="space-y-5">
+                            <li class="border-b border-white/10 pb-3.5">
+                                <span class="block text-xs text-cream-300/70 uppercase tracking-wider">Nama Lengkap</span>
+                                <span class="font-medium text-base sm:text-lg text-white mt-0.5 block">Chabelita Swita Wahongan</span>
+                            </li>
+                            <li class="border-b border-white/10 pb-3.5">
+                                <span class="block text-xs text-cream-300/70 uppercase tracking-wider">Tempat Lahir</span>
+                                <span class="font-medium text-base sm:text-lg text-white mt-0.5 block">Noongan</span>
+                            </li>
+                            <li class="border-b border-white/10 pb-3.5">
+                                <span class="block text-xs text-cream-300/70 uppercase tracking-wider">Tanggal Lahir</span>
+                                <span class="font-medium text-base sm:text-lg text-white mt-0.5 block">29 November 2007</span>
+                            </li>
+                            <li>
+                                <span class="block text-xs text-cream-300/70 uppercase tracking-wider">Hobi & Bakat</span>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <span class="px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-medium">Rebana</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-medium">Gitar</span>
+                                    <span class="px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-medium">Bernyanyi</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-white/10 text-xs text-cream-300/75 italic">
+                        "Hidup akan selalu terasa indah ketika diiringi irama dan rasa syukur."
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN HOBI & BAKAT MUSIK -->
+    <section id="hobi" class="py-20 px-5 sm:px-8">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-rosewarm-500 font-semibold text-xs uppercase tracking-[0.2em]">Ekspresi & Melodi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa-900 mt-2">Hobi & Bakat Musik</h2>
+                <p class="text-cocoa-700 mt-3 text-sm sm:text-base">
+                    Tiga hal yang paling saya sukai untuk mengisi waktu luang dan mengekspresikan diri. Klik tombol nada di setiap kartu untuk mendengarkan ilustrasi suaranya!
+                </p>
+            </div>
+
+            <!-- 3 Kartu Hobi -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                
+                <!-- Kartu 1: Rebana -->
+                <div class="group bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-700 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-drum"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-cocoa-700">Perkusi & Ritme</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-3">Rebana</h3>
+                        <p class="text-cocoa-700 text-sm leading-relaxed">
+                            Memainkan rebana mengajarkan saya tentang kekompakan, ketepatan ritme, dan semangat kebersamaan. Setiap tabuhan menghasilkan energi positif yang menghidupkan suasana.
+                        </p>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-cream-200 flex items-center justify-between">
+                        <button onclick="playHobbySound('rebana', this)" class="inline-flex items-center gap-2 text-sm font-semibold text-rosewarm-600 hover:text-rosewarm-500 transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-rosewarm-500/15 flex items-center justify-center">
+                                <i class="fa-solid fa-play text-xs"></i>
+                            </span>
+                            Dengar Ritme
+                        </button>
+                        <div class="flex items-end gap-1 h-5 opacity-40 group-hover:opacity-100 transition-opacity">
+                            <span class="w-1 h-2 bg-gold-500 rounded-full"></span>
+                            <span class="w-1 h-4 bg-rosewarm-500 rounded-full"></span>
+                            <span class="w-1 h-3 bg-gold-500 rounded-full"></span>
+                            <span class="w-1 h-5 bg-rosewarm-500 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 2: Gitar -->
+                <div class="group bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-rosewarm-500/10 text-rosewarm-600 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-guitar"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-cocoa-700">Akustik & Melodi</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-3">Gitar</h3>
+                        <p class="text-cocoa-700 text-sm leading-relaxed">
+                            Memetik senar gitar adalah cara favorit saya untuk bersantai di sore hari. Dari akor sederhana hingga melodi akustik yang hangat, gitar selalu menjadi teman setia di berbagai suasana.
+                        </p>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-cream-200 flex items-center justify-between">
+                        <button onclick="playHobbySound('gitar', this)" class="inline-flex items-center gap-2 text-sm font-semibold text-rosewarm-600 hover:text-rosewarm-500 transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-rosewarm-500/15 flex items-center justify-center">
+                                <i class="fa-solid fa-play text-xs"></i>
+                            </span>
+                            Petik Akor
+                        </button>
+                        <div class="flex items-end gap-1 h-5 opacity-40 group-hover:opacity-100 transition-opacity">
+                            <span class="w-1 h-3 bg-rosewarm-500 rounded-full"></span>
+                            <span class="w-1 h-5 bg-gold-500 rounded-full"></span>
+                            <span class="w-1 h-2 bg-rosewarm-500 rounded-full"></span>
+                            <span class="w-1 h-4 bg-gold-500 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu 3: Bernyanyi -->
+                <div class="group bg-white rounded-3xl p-7 border border-cream-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-gold-500/15 text-cocoa-800 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-microphone-lines"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-cocoa-700">Vokal & Penghayatan</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cocoa-900 mb-3">Bernyanyi</h3>
+                        <p class="text-cocoa-700 text-sm leading-relaxed">
+                            Bernyanyi membuat setiap lirik terasa hidup. Baik bernyanyi solo sambil mengiringi diri dengan gitar maupun bernyanyi bersama teman, musik selalu membawa sukacita.
+                        </p>
+                    </div>
+
+                    <div class="mt-7 pt-5 border-t border-cream-200 flex items-center justify-between">
+                        <button onclick="playHobbySound('nyanyi', this)" class="inline-flex items-center gap-2 text-sm font-semibold text-rosewarm-600 hover:text-rosewarm-500 transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-rosewarm-500/15 flex items-center justify-center">
+                                <i class="fa-solid fa-play text-xs"></i>
+                            </span>
+                            Alunan Nada
+                        </button>
+                        <div class="flex items-end gap-1 h-5 opacity-40 group-hover:opacity-100 transition-opacity">
+                            <span class="w-1 h-4 bg-gold-500 rounded-full"></span>
+                            <span class="w-1 h-2 bg-rosewarm-500 rounded-full"></span>
+                            <span class="w-1 h-5 bg-gold-500 rounded-full"></span>
+                            <span class="w-1 h-3 bg-rosewarm-500 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mini Piano / Petikan Nada Interaktif -->
+            <div class="mt-12 bg-gradient-to-r from-cream-100 via-cream-200/70 to-cream-100 rounded-3xl p-6 sm:p-8 border border-cream-300/80 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-cocoa-900 flex items-center justify-center md:justify-start gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-rosewarm-500"></i>
+                        Coba Petik Nada Harmoni
+                    </h4>
+                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">
+                        Sentuh tuts nada di samping untuk memainkan melodi akustik lembut secara langsung.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+                    <button onclick="playNote(261.63, 'Do')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">Do</button>
+                    <button onclick="playNote(293.66, 'Re')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">Re</button>
+                    <button onclick="playNote(329.63, 'Mi')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">Mi</button>
+                    <button onclick="playNote(349.23, 'Fa')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">Fa</button>
+                    <button onclick="playNote(392.00, 'Sol')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">Sol</button>
+                    <button onclick="playNote(440.00, 'La')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">La</button>
+                    <button onclick="playNote(493.88, 'Si')" class="px-4 py-3 rounded-2xl bg-white hover:bg-rosewarm-500 hover:text-white text-cocoa-900 font-semibold text-sm shadow-sm border border-cream-300 transition-all active:scale-95">Si</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN SAPAAN / BUKU TAMU INTERAKTIF -->
+    <section id="sapaan" class="py-20 px-5 sm:px-8 bg-cream-100/80 border-t border-cream-200">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="bg-white rounded-3xl p-7 sm:p-11 shadow-lg border border-cream-200">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="text-rosewarm-500 font-semibold text-xs uppercase tracking-[0.2em]">Terhubung</span>
+                    <h2 class="font-serif text-3xl font-bold text-cocoa-900 mt-2">Tinggalkan Sapaan Hangat</h2>
+                    <p class="text-cocoa-700 text-sm mt-2">
+                        Punya rekomendasi lagu untuk dinyanyikan atau ingin menyapa Chabelita? Tulis pesan singkatmu di bawah ini!
+                    </p>
+                </div>
+
+                <form id="greetingForm" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="senderName" class="block text-xs font-semibold text-cocoa-800 uppercase tracking-wider mb-1.5">Nama Kamu</label>
+                            <input type="text" id="senderName" required placeholder="Contoh: Teman dari Noongan" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-none focus:border-rosewarm-500 text-sm">
+                        </div>
+                        <div>
+                            <label for="songRequest" class="block text-xs font-semibold text-cocoa-800 uppercase tracking-wider mb-1.5">Rekomendasi Lagu (Opsional)</label>
+                            <input type="text" id="songRequest" placeholder="Judul lagu favorit..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-none focus:border-rosewarm-500 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="senderMessage" class="block text-xs font-semibold text-cocoa-800 uppercase tracking-wider mb-1.5">Pesan / Sapaan</label>
+                        <textarea id="senderMessage" rows="3" required placeholder="Tulis salam hangat atau dukunganmu di sini..." class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:outline-none focus:border-rosewarm-500 text-sm"></textarea>
+                    </div>
+                    <div class="text-center pt-2">
+                        <button type="submit" class="px-8 py-3.5 rounded-full bg-rosewarm-500 hover:bg-rosewarm-600 text-white font-medium text-sm shadow-md shadow-rosewarm-500/20 transition-all hover:-translate-y-0.5">
+                            <i class="fa-regular fa-paper-plane mr-2"></i>Kirim Pesan
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kotak Notifikasi Pesan Terkirim & Daftar Ucapan -->
+                <div id="greetingList" class="mt-8 pt-6 border-t border-cream-200 space-y-3">
+                    <p class="text-xs font-semibold text-cocoa-700/70 uppercase tracking-wider">Sapaan Terbaru</p>
+                    <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 flex items-start justify-between gap-4">
+                        <div>
+                            <p class="font-semibold text-sm text-cocoa-900">Sahabat Musik <span class="text-xs font-normal text-rosewarm-600 ml-2">• Rekomen: Lagu Akustik</span></p>
+                            <p class="text-xs sm:text-sm text-cocoa-700 mt-1">Semangat terus berkarya lewat rebana, gitar, dan suaramu yang indah ya Chabelita!</p>
+                        </div>
+                        <span class="text-rosewarm-400 text-sm"><i class="fa-solid fa-heart"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 px-5 text-center bg-cream-50 border-t border-cream-200">
+        <div class="max-w-4xl mx-auto space-y-3">
+            <p class="font-serif text-xl font-bold text-cocoa-900">Chabelita Swita Wahongan</p>
+            <p class="text-xs sm:text-sm text-cocoa-700/80">
+                Noongan, 29 November 2007 • Rebana • Gitar • Bernyanyi
+            </p>
+            <p class="text-xs text-cocoa-700/60 pt-2">
+                &copy; 2026 Chabelita Swita Wahongan. Dibuat dengan penuh kehangatan.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toastBox" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-cocoa-900 text-cream-50 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm">
+            <i class="fa-solid fa-circle-check text-gold-400"></i>
+            <span id="toastText">Pesan berhasil dikirim!</span>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Animasi Scroll Reveal
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Web Audio API untuk efek suara musik interaktif (tanpa URL eksternal)
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playNote(freq, label) {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.28, audioCtx.currentTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + 1.15);
+            } catch (e) {
+                console.warn('Audio tidak didukung:', e);
+            }
+        }
+
+        function playHobbySound(type) {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'rebana') {
+                    // Simulasi ketukan ritme perkusi rebana (DUM - TAK - TAK - DUM)
+                    const hits = [
+                        { time: 0, freq: 140, decay: 0.25 },
+                        { time: 0.22, freq: 290, decay: 0.14 },
+                        { time: 0.42, freq: 290, decay: 0.14 },
+                        { time: 0.65, freq: 145, decay: 0.3 }
+                    ];
+                    hits.forEach(h => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(h.freq, now + h.time);
+                        osc.frequency.exponentialRampToValueAtTime(55, now + h.time + h.decay);
+
+                        gain.gain.setValueAtTime(0.35, now + h.time);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + h.time + h.decay);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + h.time);
+                        osc.stop(now + h.time + h.decay + 0.02);
+                    });
+                    showToast('Memainkan ritme ketukan Rebana!');
+                } else if (type === 'gitar') {
+                    // Simulasi petikan arpeggio akor C Mayor hangat
+                    const notes = [261.63, 329.63, 392.00, 523.25];
+                    notes.forEach((freq, idx) => {
+                        const start = now + idx * 0.16;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, start);
+
+                        gain.gain.setValueAtTime(0.001, start);
+                        gain.gain.exponentialRampToValueAtTime(0.25, start + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.3);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(start);
+                        osc.stop(start + 1.35);
+                    });
+                    showToast('Memetik akor akustik Gitar!');
+                } else if (type === 'nyanyi') {
+                    // Simulasi melodi vokal lembut
+                    const melody = [
+                        { freq: 392.00, dur: 0.25 },
+                        { freq: 440.00, dur: 0.25 },
+                        { freq: 493.88, dur: 0.3 },
+                        { freq: 523.25, dur: 0.65 }
+                    ];
+                    let offset = 0;
+                    melody.forEach(m => {
+                        const start = now + offset;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(m.freq, start);
+
+                        gain.gain.setValueAtTime(0.001, start);
+                        gain.gain.exponentialRampToValueAtTime(0.22, start + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, start + m.dur + 0.2);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(start);
+                        osc.stop(start + m.dur + 0.25);
+                        offset += m.dur;
+                    });
+                    showToast('Memainkan melodi vokal Bernyanyi!');
+                }
+            } catch (e) {
+                console.warn('Audio error:', e);
+            }
+        }
+
+        // Notifikasi Toast
+        function showToast(msg) {
+            const toastBox = document.getElementById('toastBox');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = msg;
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Form Sapaan Interaktif
+        const greetingForm = document.getElementById('greetingForm');
+        const greetingList = document.getElementById('greetingList');
+
+        greetingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            const song = document.getElementById('songRequest').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+
+            if (!name || !message) return;
+
+            const card = document.createElement('div');
+            card.className = 'p-4 rounded-2xl bg-cream-50 border border-cream-200 flex items-start justify-between gap-4 animate-fadeIn';
+            
+            const songBadge = song ? `<span class="text-xs font-normal text-rosewarm-600 ml-2">• Rekomen: ${escapeHTML(song)}</span>` : '';
+            
+            card.innerHTML = `
+                <div>
+                    <p class="font-semibold text-sm text-cocoa-900">${escapeHTML(name)} ${songBadge}</p>
+                    <p class="text-xs sm:text-sm text-cocoa-700 mt-1">${escapeHTML(message)}</p>
+                </div>
+                <span class="text-rosewarm-500 text-sm"><i class="fa-solid fa-heart"></i></span>
+            `;
+
+            greetingList.insertBefore(card, greetingList.children[1]);
+            greetingForm.reset();
+            showToast('Terima kasih! Sapaanmu untuk Chabelita telah ditambahkan.');
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+</body>
+</html>
